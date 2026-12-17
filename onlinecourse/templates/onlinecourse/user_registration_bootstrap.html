@@ -1,0 +1,12 @@
+{% extends "onlinecourse/base.html" %}
+{% block title %}Create account · OnlineCourse{% endblock %}
+{% block content %}
+<section class="account-panel">
+    <h1 class="page-title mb-4">Create account</h1>
+    <form method="post" class="account-form">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button class="btn btn-primary mt-2" type="submit">Create account</button>
+    </form>
+</section>
+{% endblock %}

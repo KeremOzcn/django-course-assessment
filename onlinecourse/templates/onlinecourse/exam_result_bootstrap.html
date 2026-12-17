@@ -1,0 +1,43 @@
+{% extends "onlinecourse/base.html" %}
+{% block title %}Exam results · {{ course.name }}{% endblock %}
+{% block content %}
+<a class="back-link d-inline-block mb-3" href="{% url 'onlinecourse:course_details' course.id %}">{{ course.name }}</a>
+<h1 class="page-title mb-3">Exam results</h1>
+
+<div class="result-summary alert {% if passed %}alert-success{% else %}alert-warning{% endif %}">
+    {% if passed %}
+        <h2 class="h4 mb-1">Congratulations!</h2>
+        <p class="mb-0">You passed the assessment.</p>
+    {% else %}
+        <h2 class="h4 mb-1">Assessment not passed</h2>
+        <p class="mb-0">Review your answers and try again. The passing score is 80%.</p>
+    {% endif %}
+    <p class="result-score mb-0 mt-2">Score <strong>{{ earned }}/{{ possible }}</strong> <span>({{ percentage|floatformat:"-1" }}%)</span></p>
+</div>
+
+<h2 class="h5 mb-3">Answer review</h2>
+{% for result in results %}
+    <article class="card mb-3">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                <h3 class="h6 mb-0">{{ forloop.counter }}. {{ result.question_text }}</h3>
+                <span class="badge {% if result.is_correct %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                    {% if result.is_correct %}Correct{% else %}Incorrect{% endif %} · {{ result.earned }}/{{ result.possible }}
+                </span>
+            </div>
+            <ul class="list-unstyled mt-2 mb-0">
+                {% for choice in result.choices %}
+                    {% if choice.is_correct or choice.is_selected %}
+                        <li class="answer-line">
+                            <span>{{ choice.text }}</span>
+                            {% if choice.is_selected %}<span class="badge text-bg-light">Your answer</span>{% endif %}
+                            {% if choice.is_correct %}<span class="badge text-bg-light">Correct option</span>{% endif %}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </article>
+{% endfor %}
+<a class="btn btn-outline-primary" href="{% url 'onlinecourse:course_details' course.id %}">Back to course</a>
+{% endblock %}
